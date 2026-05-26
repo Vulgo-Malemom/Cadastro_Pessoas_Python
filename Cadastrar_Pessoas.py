@@ -43,6 +43,76 @@ def cadastrar_pessoa(pessoas, proximo_id):
     print(f"Pessoa cadastrada com ID {proximo_id}.")
     return proximo_id + 1
 
+def listar_pessoas(pessoas):
+    print("\n--- Lista de Pessoas ---")
+    if not pessoas:
+        print("Nenhuma pessoa cadastrada.")
+        return
+    for pessoa in pessoas:
+        print(f"ID: {pessoa['id']} | Nome: {pessoa['nome']} | Idade: {pessoa['idade']} | Email: {pessoa['email']}")
+
+def buscar_pessoa(pessoas):
+    print("\n--- Buscar Pessoa ---")
+    termo = input("Digite o nome ou ID: ").strip()
+    if not termo:
+        print("Termo de busca vazio.")
+        return
+
+    resultados = []
+    if termo.isdigit():
+        id_busca = int(termo)
+        resultados = [p for p in pessoas if p["id"] == id_busca]
+    else:
+        resultados = [p for p in pessoas if termo.lower() in p["nome"].lower()]
+
+    if resultados:
+        for pessoa in resultados:
+            print(f"ID: {pessoa['id']} | Nome: {pessoa['nome']} | Idade: {pessoa['idade']} | Email: {pessoa['email']}")
+    else:
+        print("Pessoa não encontrada.")
+
+def encontrar_pessoa_por_id(pessoas, id_pesquisa):
+    for pessoa in pessoas:
+        if pessoa["id"] == id_pesquisa:
+            return pessoa
+    return None
+
+
+def atualizar_pessoa(pessoas):
+    print("\n--- Atualizar Pessoa ---")
+    id_pessoa = ler_inteiro("Digite o ID da pessoa: ", minimo=1)
+    pessoa = encontrar_pessoa_por_id(pessoas, id_pessoa)
+    if pessoa is None:
+        print("Pessoa não encontrada.")
+        return
+
+    print(f"Atualizando dados de {pessoa['nome']} (ID {pessoa['id']})")
+    novo_nome = input("Novo nome (deixe vazio para manter): ").strip()
+    if novo_nome:
+        pessoa["nome"] = novo_nome
+    novo_email = input("Novo email (deixe vazio para manter): ").strip()
+    if novo_email:
+        pessoa["email"] = novo_email
+    idade_input = input("Nova idade (deixe vazio para manter): ").strip()
+    if idade_input:
+        if idade_input.isdigit():
+            pessoa["idade"] = int(idade_input)
+        else:
+            print("Idade inválida. Mantendo o valor anterior.")
+
+    print("Dados atualizados com sucesso.")
+
+def remover_pessoa(pessoas):
+    print("\n--- Remover Pessoa ---")
+    id_pessoa = ler_inteiro("Digite o ID da pessoa a remover: ", minimo=1)
+    pessoa = encontrar_pessoa_por_id(pessoas, id_pessoa)
+    if pessoa is None:
+        print("Pessoa não encontrada.")
+        return
+
+    pessoas.remove(pessoa)
+    print(f"Pessoa com ID {id_pessoa} removida com sucesso.")
+    
 def main():
     pessoas = []
     proximo_id = 1
