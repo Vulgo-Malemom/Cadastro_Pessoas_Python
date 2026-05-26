@@ -7,7 +7,8 @@ def exibir_menu():
     print("5. Remover pessoa")
     print("6. Encerrar sistema")
 
-    def ler_inteiro(prompt, minimo=None, maximo=None):
+
+def ler_inteiro(prompt, minimo=None, maximo=None):
     while True:
         valor = input(prompt).strip()
         if not valor.isdigit():
@@ -21,6 +22,26 @@ def exibir_menu():
             print(f"Digite um valor menor ou igual a {maximo}.")
             continue
         return valor
+
+
+def cadastrar_pessoa(pessoas, proximo_id):
+    print("\n--- Cadastro de Pessoa ---")
+    nome = input("Nome: ").strip()
+    if not nome:
+        print("Nome não pode ficar vazio.")
+        return None
+    idade = ler_inteiro("Idade: ", minimo=0)
+    email = input("Email: ").strip()
+
+    pessoa = {
+        "id": proximo_id,
+        "nome": nome,
+        "idade": idade,
+        "email": email,
+    }
+    pessoas.append(pessoa)
+    print(f"Pessoa cadastrada com ID {proximo_id}.")
+    return proximo_id + 1
 
 def main():
     pessoas = []
