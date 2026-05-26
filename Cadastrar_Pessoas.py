@@ -43,6 +43,7 @@ def cadastrar_pessoa(pessoas, proximo_id):
     print(f"Pessoa cadastrada com ID {proximo_id}.")
     return proximo_id + 1
 
+
 def listar_pessoas(pessoas):
     print("\n--- Lista de Pessoas ---")
     if not pessoas:
@@ -50,6 +51,7 @@ def listar_pessoas(pessoas):
         return
     for pessoa in pessoas:
         print(f"ID: {pessoa['id']} | Nome: {pessoa['nome']} | Idade: {pessoa['idade']} | Email: {pessoa['email']}")
+
 
 def buscar_pessoa(pessoas):
     print("\n--- Buscar Pessoa ---")
@@ -70,6 +72,7 @@ def buscar_pessoa(pessoas):
             print(f"ID: {pessoa['id']} | Nome: {pessoa['nome']} | Idade: {pessoa['idade']} | Email: {pessoa['email']}")
     else:
         print("Pessoa não encontrada.")
+
 
 def encontrar_pessoa_por_id(pessoas, id_pesquisa):
     for pessoa in pessoas:
@@ -102,6 +105,7 @@ def atualizar_pessoa(pessoas):
 
     print("Dados atualizados com sucesso.")
 
+
 def remover_pessoa(pessoas):
     print("\n--- Remover Pessoa ---")
     id_pessoa = ler_inteiro("Digite o ID da pessoa a remover: ", minimo=1)
@@ -112,7 +116,8 @@ def remover_pessoa(pessoas):
 
     pessoas.remove(pessoa)
     print(f"Pessoa com ID {id_pessoa} removida com sucesso.")
-    
+
+
 def main():
     pessoas = []
     proximo_id = 1
